@@ -10,9 +10,11 @@ class Link extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'title',
         'url',
-        'position',
+        'active',
+        'order',
     ];
 
     public function user()

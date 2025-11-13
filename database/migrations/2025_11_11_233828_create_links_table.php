@@ -13,7 +13,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->string('url');
-            $table->integer('position')->default(0);
+            $table->integer('order')->default(0);
+            $table->boolean('active')->default(true);
             $table->timestamps();
         });
     }

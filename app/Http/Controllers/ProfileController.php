@@ -24,17 +24,28 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(Request $request)
     {
-        $request->user()->fill($request->validated());
+        // dd($request->all());
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $data = $request->validate([
+            'bio' => 'nullable|string|max:255',
+            'profile_image' => 'nullable|image|max:2048',
+            'theme_color' => 'required|string|max:20',
+        ]);
+
+        $user = auth()->user();
+
+        if ($request->hasFile('profile_image')) {
+            if ($user->profile_image) {
+                Storage::delete('public/' . $user->profile_image);
+            }
+            $data['profile_image'] = $request->file('profile_image')->store('profiles', 'public');
         }
 
-        $request->user()->save();
+        $user->update($data);
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return back()->with('success', 'Perfil actualizado correctamente.');
     }
 
     /**
