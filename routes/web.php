@@ -40,12 +40,16 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 // Route::resource('links', LinkController::class);
 
-// 🌐 Ruta pública para ver perfil del usuario
-Route::get('/{username}', [LinkController::class, 'public'])->name('links.public');
+
 
 Route::patch('/links/{link}/toggle', [LinkController::class, 'toggleActive'])
     ->middleware('auth')
     ->name('links.toggle');
 
 
+
 require __DIR__.'/auth.php';
+
+
+// 🌐 Ruta pública para ver perfil del usuario
+Route::get('/{username}', [LinkController::class, 'public'])->name('links.public');
