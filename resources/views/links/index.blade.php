@@ -15,11 +15,10 @@
                        ➕ Agregar Link
                     </a>
 
-                    @if (session('success'))
-                        <div class="mb-4 p-3 rounded bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
-                            {{ session('success') }}
-                        </div>
-                    @endif
+                    <button onclick="navigator.clipboard.writeText('{{ url(Auth::user()->name) }}')"
+                    class="px-3 py-1 bg-gray-700 text-white rounded">
+                        Copiar link de mi perfil
+                    </button>
 
                     <a href="{{ url(Auth::user()->name) }}" 
                        class="text-sm text-gray-600 dark:text-gray-300 hover:underline" target="_blank">

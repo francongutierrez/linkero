@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -32,6 +33,7 @@ class ProfileController extends Controller
             'bio' => 'nullable|string|max:255',
             'profile_image' => 'nullable|image|max:2048',
             'theme_color' => 'required|string|max:20',
+            'theme' => 'required|string|max:50',    
         ]);
 
         $user = auth()->user();
